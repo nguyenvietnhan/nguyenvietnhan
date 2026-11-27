@@ -1,0 +1,19 @@
+{
+  "epoch": 1,
+  "loss": 0.428,
+  "history": [
+    0.892,
+    0.741,
+    0.618,
+    0.514,
+    0.428
+  ],
+  "recent_trainers": [
+    {
+      "user": "nguyenvietnhan",
+      "epoch": 1,
+      "loss": 0.428,
+      "date": "2026-11-27"
+    }
+  ]
+}

@@ -10,9 +10,21 @@
 - **UIT Data Science Challenge 2026 — Vietnamese Legal QA** — 4th Place, Subtask 2 Private Phase (Team FPT-0warning · METEOR 0.6307, ROUGE-L 0.6097). Built and ablated a hybrid-retrieval RAG pipeline combining BM25/FTS5 + dense retrieval, LoRA-adapted reranker, Qwen3.5-2B, and METEOR-based MBR answer selection.
 - [**motion-real**](https://github.com/nguyenvietnhan/motion-real) — End-to-end AI-directed 9:16 video generation pipeline with fault-tolerant LLM workflows, structured-output validation, automated repair, and a provider-agnostic OpenAI-compatible interface.
 
-### Open-Source Tools
+### Interactive Checkpoint
 
-- [**veloshot**](https://github.com/nguyenvietnhan/veloshot) — Chromium MV3 full-page screenshot extension with OffscreenCanvas streaming, annotation editor, and Web Worker exports.
-- [**uzero**](https://github.com/nguyenvietnhan/uzero) — Audited, optimized fork of uBlock Origin (MV3 / MV2) with 35.7% faster JS request matching and Vietnamese filter preset.
-- [**motion-study**](https://github.com/nguyenvietnhan/motion-study) — Offline-first PWA quiz and study platform backed by IndexedDB with local AI question generation.
-- [**flowclicker**](https://github.com/nguyenvietnhan/flowclicker) — Lightweight Windows 11 desktop mouse automation and multi-point sequence utility in C# (.NET 10).
+<!-- TRAIN:START -->
+```text
+epoch 001  │  loss 0.4280  │  curve █▆▅▄▄  │  updated 2026-11-27
+recent     │  @nguyenvietnhan
+```
+<!-- TRAIN:END -->
+
+[**▶ Run +1 Training Step**](https://github.com/nguyenvietnhan/nguyenvietnhan/issues/new?title=train%3A+%2B1+step&body=Submit+this+issue+to+trigger+%2B1+training+step+on+my+profile+checkpoint.) — triggers a GitHub Action that runs one step, updates the loss curve, logs your `@username`, and closes the issue automatically.
+
+### 3D Contribution Skyline
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/skyline-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/skyline-light.svg" />
+  <img alt="3D Contribution Skyline" src="./profile-3d-contrib/skyline-dark.svg" width="100%" />
+</picture>

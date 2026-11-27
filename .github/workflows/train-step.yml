@@ -1,0 +1,55 @@
+name: Interactive Training Step
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      trainer:
+        description: "GitHub username to log"
+        required: false
+        default: "nguyenvietnhan"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: profile-updates
+  cancel-in-progress: false
+
+jobs:
+  train:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'train:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Run +1 Training Step
+        id: step
+        env:
+          TRAINER_USER: ${{ github.event_name == 'issues' && github.event.issue.user.login || inputs.trainer }}
+        run: python3 scripts/train_step.py
+
+      - name: Commit & Push Checkpoint
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/training_state.json README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "train: epoch ${{ steps.step.outputs.epoch }} (loss ${{ steps.step.outputs.loss }}) by @${{ steps.step.outputs.trainer }}"
+            git pull --rebase origin main
+            git push
+          fi
+
+      - name: Acknowledge & Close Issue
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          EPOCH: ${{ steps.step.outputs.epoch }}
+          LOSS: ${{ steps.step.outputs.loss }}
+          TRAINER: ${{ steps.step.outputs.trainer }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "✓ **Epoch #$EPOCH complete** — loss updated to \`$LOSS\`. Your handle \`@$TRAINER\` is now logged on the profile."
+          gh issue close "$ISSUE_NUMBER" --reason completed
