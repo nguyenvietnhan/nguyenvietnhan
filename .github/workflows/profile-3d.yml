@@ -1,4 +1,4 @@
-name: 3D Contribution Skyline
+name: Sync Unified Telemetry & 3D Skyline
 
 on:
   schedule:
@@ -13,22 +13,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: yoshi389111/github-profile-3d-contrib@v0.9.3
+
+      - name: Render Unified Telemetry & 3D Skyline
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          USERNAME: ${{ github.repository_owner }}
-          SETTING_JSON: config/skyline-settings.json
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: python3 scripts/render_telemetry.py
+
       - name: Commit & Push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile-3d-contrib/
+          git add assets/telemetry-dark.svg assets/telemetry-light.svg data/contributions_cache.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update 3D contribution skyline"
+            git commit -m "chore: sync unified telemetry and 3D contribution skyline"
             git pull --rebase origin main
             git push
           fi

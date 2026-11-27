@@ -25,9 +25,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Run +1 Training Step
+      - name: Run +1 Training Step & Re-render Telemetry
         id: step
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
           TRAINER_USER: ${{ github.event_name == 'issues' && github.event.issue.user.login || inputs.trainer }}
         run: python3 scripts/train_step.py
 
@@ -35,7 +37,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/training_state.json README.md
+          git add data/training_state.json data/contributions_cache.json assets/telemetry-dark.svg assets/telemetry-light.svg
           if ! git diff --cached --quiet; then
             git commit -m "train: epoch ${{ steps.step.outputs.epoch }} (loss ${{ steps.step.outputs.loss }}) by @${{ steps.step.outputs.trainer }}"
             git pull --rebase origin main
@@ -51,5 +53,5 @@ jobs:
           LOSS: ${{ steps.step.outputs.loss }}
           TRAINER: ${{ steps.step.outputs.trainer }}
         run: |
-          gh issue comment "$ISSUE_NUMBER" --body "✓ **Epoch #$EPOCH complete** — loss updated to \`$LOSS\`. Your handle \`@$TRAINER\` is now logged on the profile."
+          gh issue comment "$ISSUE_NUMBER" --body "✓ **Epoch #$EPOCH complete** — loss updated to \`$LOSS\`. Your handle \`@$TRAINER\` is now rendered in the live telemetry curve."
           gh issue close "$ISSUE_NUMBER" --reason completed
