@@ -14,7 +14,7 @@
 
 <!-- TRAIN:START -->
 ```text
-epoch 001  │  loss 0.4280  │  curve █▆▅▄▄  │  updated 2026-11-27
+epoch 002  │  loss 0.3894  │  curve █▇▆▅▄▄  │  updated 2026-11-27
 recent     │  @nguyenvietnhan
 ```
 <!-- TRAIN:END -->
