@@ -1,7 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
-  <img alt="Nguyen Viet Nhan — Artificial Intelligence" src="./assets/banner-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/graph-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/graph-light.svg" />
+  <img alt="Nguyen Viet Nhan — Artificial Intelligence" src="./assets/graph-dark.svg" width="100%" />
 </picture>
 
 ### Research & AI Work
