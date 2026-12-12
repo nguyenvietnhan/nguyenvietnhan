@@ -238,6 +238,7 @@
     <polygon points="791.9,155.7 801.0,158.8 801.0,161.2 791.9,158.1" fill="#dfe3e8"/><polygon points="801.0,158.8 809.1,154.6 809.1,157.0 801.0,161.2" fill="#cfd5dc"/><polygon points="800.0,151.5 809.1,154.6 801.0,158.8 791.9,155.7" fill="#edf0f3"/>
     <polygon points="782.5,160.6 791.6,163.7 791.6,166.1 782.5,163.0" fill="#dfe3e8"/><polygon points="791.6,163.7 799.7,159.5 799.7,161.9 791.6,166.1" fill="#cfd5dc"/><polygon points="790.6,156.4 799.7,159.5 791.6,163.7 782.5,160.6" fill="#edf0f3"/>
     <polygon points="773.1,165.5 782.2,168.6 782.2,171.0 773.1,167.9" fill="#dfe3e8"/><polygon points="782.2,168.6 790.3,164.4 790.3,166.8 782.2,171.0" fill="#cfd5dc"/><polygon points="781.2,161.3 790.3,164.4 782.2,168.6 773.1,165.5" fill="#edf0f3"/>
+    <polygon points="763.7,170.4 772.8,173.5 772.8,175.9 763.7,172.8" fill="#dfe3e8"/><polygon points="772.8,173.5 780.9,169.3 780.9,171.7 772.8,175.9" fill="#cfd5dc"/><polygon points="771.8,166.2 780.9,169.3 772.8,173.5 763.7,170.4" fill="#edf0f3"/>
   </g>
 
   <text x="462" y="182" class="mono" font-size="10" fill="#8c959f">peak 39/wk · synced daily via github actions</text>
